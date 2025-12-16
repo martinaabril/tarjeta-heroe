@@ -1,0 +1,187 @@
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: #e5e7eb;
+}
+
+/* Contenedor principal */
+.hero-card {
+  position: relative;
+  width: 320px;
+  padding: 2rem 1.5rem 2.5rem;
+  background: linear-gradient(145deg, #020617, #0b122a);
+  border-radius: 20px;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(99, 102, 241, 0.35);
+}
+
+/* Emblemas flotantes */
+.badge {
+  position: absolute;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.badge-main {
+  top: -12px;
+  right: 16px;
+  background: linear-gradient(90deg, #6366f1, #22d3ee);
+  color: #020617;
+}
+
+.badge-sub {
+  bottom: -12px;
+  left: 16px;
+  background: #020617;
+  border: 1px solid #6366f1;
+  color: #a5b4fc;
+}
+
+/* Elemento fuera del flujo */
+.spark {
+  position: absolute;
+  top: 20px;
+  left: -10px;
+  font-size: 1.5rem;
+  color: #22d3ee;
+  opacity: 0.8;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Avatar */
+.avatar {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.avatar img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid #6366f1;
+  z-index: 1;
+  position: relative;
+}
+
+/* Aura animada con pseudo-elemento */
+.avatar::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(#6366f1, #22d3ee, #6366f1);
+  filter: blur(10px);
+  opacity: 0.6;
+  animation: spin 6s linear infinite;
+  z-index: 0;
+}
+
+/* Nombre */
+.hero-name {
+  position: relative;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+/* Detalle decorativo con pseudo-elemento */
+.hero-name::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 3px;
+  margin: 0.4rem auto 0;
+  background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+  border-radius: 999px;
+}
+
+/* Rol */
+.hero-role {
+  position: relative;
+  font-size: 0.95rem;
+  color: #a5b4fc;
+  margin-bottom: 1.6rem;
+}
+
+/* Icono simbólico con pseudo-elemento */
+.hero-role::before {
+  content: "✧";
+  margin-right: 0.4rem;
+  color: #22d3ee;
+}
+
+/* Botón */
+.hero-action {
+  position: relative;
+  padding: 0.7rem 1.4rem;
+  background: #020617;
+  border: 1px solid #6366f1;
+  color: #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition: color 0.3s ease;
+}
+
+/* Carga de energía */
+.hero-action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(99, 102, 241, 0.6), transparent);
+  transform: translateX(-100%);
+}
+
+.hero-action:hover {
+  color: #020617;
+}
+
+.hero-action:hover::before {
+  animation: charge 0.8s ease forwards;
+}
+
+/* Animaciones */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes charge {
+  to {
+    transform: translateX(100%);
+  }
+}
